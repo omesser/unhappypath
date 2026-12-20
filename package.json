@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.0",
-    "@astrojs/rss": "^4.0.19",
+    "@astrojs/rss": "^4.0.20",
     "astro": "^7.5.1",
     "sharp": "^0.35.5"
   },
