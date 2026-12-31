@@ -14,6 +14,14 @@ export const AUTHOR = {
 	linkedin: 'https://www.linkedin.com/in/odedmesser/',
 };
 
+// The llms.txt summary and bio (ADR-0015). The bio restates the one on /contact;
+// change both together.
+export const LLMS_SUMMARY =
+	'Personal site of Oded Messer, a software engineer, architect, and engineering manager. He writes notes on software systems, architecture, processes, engineering leadership, and the paths that do not go as planned, including where AI helps engineering work and where it does not.';
+
+export const AUTHOR_BIO =
+	'Oded has over 13 years of experience. Most recently he led cloud and data at Prisma Photonics, which uses fiber sensing to monitor critical infrastructure. Before that he led engineering at Iterative (now DataChain), working on MLOps tools including DVC, CML, and DataChain. Earlier he worked on data science platform-as-a-service at Iguazio (now part of QuantumBlack, AI by McKinsey) and at Intel. He also does occasional consulting.';
+
 // Rendered only on /contact.
 export const CONTACT_EMAIL = 'odedmesser@gmail.com';
 

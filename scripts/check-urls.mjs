@@ -111,6 +111,25 @@ const items = (feed.match(/<item>/g) ?? []).length;
 if (items === 0) problems.push('feed: no items');
 else if (encoded < items) problems.push(`feed: ${encoded}/${items} items carry full content`);
 
+// llms.txt and llms-full.txt (ADR-0015): readers fetch these out of context, so every
+// link must be absolute, and our own links must be real, extensionless routes.
+for (const file of ['llms.txt', 'llms-full.txt']) {
+	const text = await readFile(`dist/${file}`, 'utf8').catch(() => null);
+	if (text === null) {
+		problems.push(`${file}: missing from dist/`);
+		continue;
+	}
+	for (const [, url] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+		if (!/^https?:\/\//.test(url)) {
+			problems.push(`${file}: relative link — ${url}`);
+			continue;
+		}
+		if (new URL(url).origin !== SITE) continue;
+		if (badForm(url)) problems.push(`${file}: ${badForm(url)} — ${url}`);
+		if (!targets.has(new URL(url).pathname)) problems.push(`${file}: dead link — ${url}`);
+	}
+}
+
 // Removed bootstrap notes. Each path is listed with and without a trailing
 // slash: file routing treats those as one route, and a strict _routes.json
 // matcher would not. Wrangler's matcher also makes the slash optional.
