@@ -53,6 +53,8 @@ const jsonLd = {
 				alt={heroImageAlt ?? ''}
 				widths={[480, 800]}
 				sizes="(max-width: 40rem) 100vw, 68ch"
+				loading="eager"
+				fetchpriority="high"
 			/>
 		)}
 		<div class="prose">
